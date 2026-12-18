@@ -19,6 +19,7 @@ is_purgeable_trigger_2 = {
 is_purgeable_trigger = {
 	OR = {
 		has_character_flag = purge
+
 		AND = {
 			ROOT = { 
 				capital_scope = { 
@@ -32,6 +33,7 @@ is_purgeable_trigger = {
 				culture = nghai
 			}
 		}
+
 		AND = {
 			ROOT = {
 				NOT = {
@@ -40,6 +42,7 @@ is_purgeable_trigger = {
 			}
 			culture = white_walker
 		}
+
 		NOR = {
 			has_character_flag = no_purge
 			is_landed = yes
@@ -85,7 +88,6 @@ is_of_bloodline = {
 			has_bloodline_flag = historical_bloodline
 			has_bloodline_flag = has_strong_seed
 			has_bloodline_flag = created_bloodline
-			has_bloodline_flag = blood_of_the_dragon
 		}
 	}
 }

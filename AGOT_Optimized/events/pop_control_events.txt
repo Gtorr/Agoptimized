@@ -1,0 +1,45 @@
+namespace = pop_control_events
+#New Char Spawns
+character_event = {
+    id = pop_control.1
+    is_triggered_only = yes #Host changed
+    hide_window = yes
+    trigger = {
+        FROM = { character = no }
+    } # When char spawns prev employer is undefined.
+    immediate = {
+        # Hi-Valyrian Transformer
+        if = {
+            limit = {
+                culture = high_valyrian
+            }
+            character_event = { id = high_valyrian.1  days = 3 }
+        }
+        if = {
+            limit = {
+                culture_group = unoccupied_group
+            }
+            character_event = { id = unoccupied.2 days = 3 }
+        }
+        if = {
+            # Select if character can be purged when born or spawned
+            limit = {
+                #Dynasty Check
+                dynasty = none
+
+            }
+            # Set Flag Purgable, if not char is immune for life except if human changes it via td.
+            set_character_flag = lowborn_purgable
+        }
+        if = {
+            # Inverse selector, long condition for chars with dyansty but are... idk in iblen or places like that.
+            limit = {
+                #Dynasty Check
+                NOT = { dynasty = none }
+            }
+            # Set Flag Purgable, if not char is immune for life except if human changes it via td.
+            set_character_flag = hiborn_purgable
+        }
+
+    }
+}

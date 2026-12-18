@@ -10,6 +10,18 @@ on_startup = {
 		unoccupied.2		#Ruin Cull
 	}
 }
+# POP Control for Hi-Valyryans, Ruins, Char Purge
+#Fires when a change of employer has been detected. With trigger = { FROM = { character = no } }
+#This can be used to fire an event for any newly-spawned character,
+#including those created through hardcoded means. and i thought this was not possible 8\12\26 Gt.
+on_host_change = {
+# ROOT is the character that got a new host
+# FROM is the previous employer; if newly created, undefined
+# FROMFROM is the new employer
+	events = {
+		pop_control.1 #Char spawned
+	}
+}
 
 on_yearly_pulse = {
 	events = {
@@ -36,7 +48,7 @@ on_bi_yearly_pulse = {
 
 on_five_year_pulse = {
 	events = {
-		high_valyrian.1		#high valyrian cull - very long event, migh have to do smthg with it
+		# high_valyrian.1		#high valyrian cull - Triggered by pop control 18\12\26
 		slavery_ai.4		#Ai enters slave trade
 		slavery_ai.2		#AI Slavery Script
 		ai_decisions.50		#Iron Throne Ai

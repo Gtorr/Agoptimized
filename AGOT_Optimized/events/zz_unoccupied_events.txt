@@ -503,15 +503,14 @@ province_event = {
     is_triggered_only = yes
     desc = EVTDESCunoccupied.202
     picture = "GFX_evt_castle_construction"
-    has_flag = ruined_province
-
+    has_flag = ruined_province #-- This does nothing on province events according to wiki so always add to trigger -- Gt.
     trigger = {
+        has_province_flag = ruined_province 
         NOR = {
             has_province_flag = colony_province
             owner = { culture_group = unoccupied_group }
         }
     }
-
     immediate = {
         if = {
             # if this has become nomad land, remove ruin status

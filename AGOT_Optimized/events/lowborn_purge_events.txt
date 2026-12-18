@@ -32,7 +32,7 @@ character_event = {
 				death = { death_reason = death_murder_unknown }
 			}
 			any_spouse = {
-				death = {death_reason = death_murder_unknown }
+				death = { death_reason = death_murder_unknown }
 			}
 			death = { death_reason = death_murder_unknown }
 		}
