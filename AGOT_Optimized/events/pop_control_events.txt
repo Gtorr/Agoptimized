@@ -1,13 +1,47 @@
 namespace = pop_control_events
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# pop_control.0 # New Char Spawns ~ Set Flag Purgable, if not char is immune for life except if human changes it via td.
+# pop_control.1 # Main regular event, visits purgables for final eval.
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
 #New Char Spawns
+#Since its only once per char we can have a long event to set up a faster cull.
 character_event = {
-    id = pop_control.1
+    id = pop_control.0
     is_triggered_only = yes #Host changed
     hide_window = yes
+    # ROOT is the character that got a new host
+    # FROM is the previous employer; if newly created, undefined
+    # FROMFROM is the new employer
     trigger = {
         FROM = { character = no }
-    } # When char spawns prev employer is undefined.
+    } # When char spawns FROM employer is undefined.
     immediate = {
+        # Select if character can be purged when born or spawned
+        if = {
+            limit = {
+                char_is_purgeable_base_trigger = yes
+            }
+            if = {
+                # Lowborn Selector
+                limit = {
+                    dynasty = none
+                }
+                # Set Flag Purgable, if not char is immune for life except if human changes it via td.
+                set_character_flag = lowborn_purgeable
+            }
+            else_if = {
+                # HiBorn selector, long condition for chars with dyansty but are... idk in ibblen or places like that.
+                limit = {
+                    NOT = { dynasty = none }
+                    is_of_bloodline = no # No important bloodlines
+
+                }
+                # Set Flag Purgable, if not char is immune for life except if human changes it via td.
+                set_character_flag = hiborn_purgeable
+            }
+        }
+    #Other Stuff to check on spawn
         # Hi-Valyrian Transformer
         if = {
             limit = {
@@ -15,31 +49,12 @@ character_event = {
             }
             character_event = { id = high_valyrian.1  days = 3 }
         }
+        # Ruined province status check
         if = {
             limit = {
                 culture_group = unoccupied_group
             }
             character_event = { id = unoccupied.2 days = 3 }
         }
-        if = {
-            # Select if character can be purged when born or spawned
-            limit = {
-                #Dynasty Check
-                dynasty = none
-
-            }
-            # Set Flag Purgable, if not char is immune for life except if human changes it via td.
-            set_character_flag = lowborn_purgable
-        }
-        if = {
-            # Inverse selector, long condition for chars with dyansty but are... idk in iblen or places like that.
-            limit = {
-                #Dynasty Check
-                NOT = { dynasty = none }
-            }
-            # Set Flag Purgable, if not char is immune for life except if human changes it via td.
-            set_character_flag = hiborn_purgable
-        }
-
     }
 }
