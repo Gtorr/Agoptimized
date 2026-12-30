@@ -1,0 +1,5 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+RULE_GROUP_OPT;Optimized;;;;;;;;;;;;;x
+RULE_LOWBORN_PURGE;Lowborn Purge;;;;;;;;;;;;;x
+RULE_LOWBORN_PURGE_ON_DESC;Extended cull for lowborn characters.;;;;;;;;;;;;;x
+RULE_LOWBORN_PURGE_OFF_DESC;CK2 Vanilla system.;;;;;;;;;;;;;x

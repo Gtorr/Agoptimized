@@ -1,0 +1,14 @@
+lowbprn_purge = {
+	name = "RULE_LOWBORN_PURGE"
+	group = "RULE_GROUP_OPT"
+	option = {
+		name = on
+		text = "RULE_OPTION_ON"
+		desc = "RULE_LOWBORN_PURGE_ON_DESC"
+	}
+	option = {
+		name = off
+		text = "RULE_OPTION_OFF"
+		desc = "RULE_LOWBORN_PURGE_OFF_DESC"
+	}
+}

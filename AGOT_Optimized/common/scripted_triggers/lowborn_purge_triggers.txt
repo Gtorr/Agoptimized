@@ -1,5 +1,6 @@
 char_is_purgeable_base_trigger = {
     #Base Purge Condition
+    ai = yes
     is_landed = no
     historical = no
     has_job_title = no
@@ -7,20 +8,48 @@ char_is_purgeable_base_trigger = {
     prisoner = no
     NOT_mythical_creature_trigger = yes
     NOR = {
-        is_close_relative = FROMFROM
-        is_lover = FROMFROM
-        trait = maester
-        trait = archmaester
-        trait = kingsguard
         trait = favored_by_rhllor
         trait = chosen_by_rhllor
         trait = resurrected_by_rhllor
         trait = dragon_rider
         trait = immortal
-        has_character_flag = special_marshal
         has_character_flag = eternal_life_mystic
         has_character_flag = flag_hired_skinchanger
         has_character_modifier = elder_long_life_modifier
+    }
+}
+char_is_purgeable_skill_trigger = {
+    #Skill Purge Condition
+    NOR = {
+        combat_rating >= 75
+        stewardship >= 14
+        diplomacy >= 16
+        intrigue >= 16
+        martial >= 14
+        trait = maester
+        trait = archmaester
+        trait = kingsguard
+        has_character_flag = special_marshal
+    }
+}
+char_is_purgeable_base_location_trigger = {
+    #Location Purge Condition
+}
+char_is_purgeable_trigger = {
+    trigger_if = {
+        limit = {
+            is_married = yes
+        }
+        char_is_purgeable_base_trigger = yes
+        char_is_purgeable_skill_trigger = yes
+        any_spouse = {
+            char_is_purgeable_base_trigger = yes
+            char_is_purgeable_skill_trigger = yes
+        }
+    }
+    trigger_else = {
+        char_is_purgeable_base_trigger = yes
+        char_is_purgeable_skill_trigger = yes
     }
 }
 is_of_bloodline = {
@@ -41,25 +70,6 @@ is_of_bloodline = {
         }
     }
 }
-
-is_purgeable_trigger_2 = {
-    trigger_if = {
-        limit = {
-            is_married = yes
-        }
-        is_purgeable_trigger = yes
-        any_spouse = {
-            is_purgeable_trigger = yes
-        }
-    }
-    trigger_else = {
-        limit = {
-            ai = yes
-        }
-        is_purgeable_trigger = yes
-    }
-}
-
 is_purgeable_trigger = {
     OR = {
         has_character_flag = purge

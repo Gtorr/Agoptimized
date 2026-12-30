@@ -8,8 +8,10 @@ namespace = pop_control_events
 #Since its only once per char we can have a long event to set up a faster cull.
 character_event = {
     id = pop_control.0
+    ai = yes
     is_triggered_only = yes #Host changed
     hide_window = yes
+
     # ROOT is the character that got a new host
     # FROM is the previous employer; if newly created, undefined
     # FROMFROM is the new employer
@@ -22,10 +24,19 @@ character_event = {
             limit = {
                 char_is_purgeable_base_trigger = yes
             }
+            if = { # Check for spouse
+                limit = {
+                    is_married = yes
+                    any_spouse = {
+                        char_is_purgeable_base_trigger = yes
+                    }
+                }
+            }
             if = {
                 # Lowborn Selector
                 limit = {
-                    dynasty = none
+                    dynasty = none #Lowborn
+                    has_global_flag = lowborn_purge_enabled
                 }
                 # Set Flag Purgable, if not char is immune for life except if human changes it via td.
                 set_character_flag = lowborn_purgeable
@@ -33,15 +44,29 @@ character_event = {
             else_if = {
                 # HiBorn selector, long condition for chars with dyansty but are... idk in ibblen or places like that.
                 limit = {
-                    NOT = { dynasty = none }
+                    has_global_flag = hiborn_purge_enabled
+                    NOT = { dynasty = none } #Not Lowborn
+                    NOR = {
+                        #Dynasties
+                    }
+                    employer = { #FROMFROM
+                        capital_scope = {
+                            OR = {
+                                #Valid Locations
+                                region = world_far_east
+                                region = world_summer_sea
+                                region = world_qarth
+                                
+                            }
+                        }
+                    }
                     is_of_bloodline = no # No important bloodlines
-
                 }
                 # Set Flag Purgable, if not char is immune for life except if human changes it via td.
                 set_character_flag = hiborn_purgeable
             }
         }
-    #Other Stuff to check on spawn
+        #Other Stuff to check on spawn
         # Hi-Valyrian Transformer
         if = {
             limit = {
@@ -57,4 +82,13 @@ character_event = {
             character_event = { id = unoccupied.2 days = 3 }
         }
     }
+}
+character_event = {
+    id = pop_control.1
+    ai = yes
+    is_triggered_only = yes # X-Year pulse
+    hide_window = yes
+    has_character_flag = lowborn_purgeable
+    has_global_flag = lowborn_purge_enabled
+
 }
